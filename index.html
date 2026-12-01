@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拾词 · 英语词库与语法</title>
-<meta name="description" content="拾词：304 个专升本英语词条 + 68 道语法题，支持单词测试、语法专项、艾宾浩斯复习与生词本。">
-<meta property="og:title" content="拾词 · 英语词库与语法">
+<title>英语词库与语法</title>
+<meta name="description" content="434 个专升本英语词条 + 84 道语法题，支持单词测试、语法专项、艾宾浩斯复习与生词本。">
+<meta property="og:title" content="英语词库与语法">
 <meta property="og:description" content="304 词 + 68 道语法题，单词与语法一站式刷题。">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4f46e5">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E拾%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E英%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f5f6fb; --card:#ffffff; --ink:#171a26; --muted:#6b7280; --line:#e6e8f0;
@@ -361,8 +361,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo">拾</div>
-    <div><b>拾词</b><small>英语词库 · <span id="brandCount">50</span> 词</small></div>
+    <div class="logo">英</div>
+    <div><b>英语词库</b><small>词库 · 语法 · <span id="brandCount">434</span> 词</small></div>
   </div>
   <nav class="tabs" id="tabs">
     <button data-view="home" class="active">首页</button>
@@ -512,7 +512,7 @@
       <div class="card pad" id="quizSetup">
         <p class="eyebrow">练习</p>
         <h2>单词测试</h2>
-        <p class="muted small">拼写、汉译英、英译汉、选择与生词本专项五种模式，每组最多 10 题；拼写或汉译英答对 3 次，该词才算学习成功，答错的词会自动进入复习队列。</p>
+        <p class="muted small">拼写、汉译英、英译汉、选择与生词本专项五种模式，每组最多 10 题；任意测试答对 3 次，该词才算学习成功，答错的词会自动进入复习队列。</p>
         <div class="field" style="margin:16px 0 4px">
           <label>题目音标</label>
           <div class="chips" id="ipaChips">
@@ -684,7 +684,7 @@
             <option value="0">不限量（全部学完）</option>
           </select>
         </div>
-        <div class="set-row"><span>判定「学习成功」所需拼写 / 汉译英正确次数</span>
+        <div class="set-row"><span>判定「学习成功」所需测试答对次数</span>
           <select id="masterN">
             <option value="2">2 次</option>
             <option value="3" selected>3 次</option>
@@ -729,7 +729,7 @@
     <textarea class="note" id="dNote" placeholder="写下记忆方法、近义词、易混点…"></textarea>
     <div class="modal-meta">
       <span id="dSeen">学习 0 次</span>
-      <span id="dProd">拼写 / 汉译英 0 / 3</span>
+      <span id="dProd">测试答对 0 / 3</span>
       <span id="dNext">尚未安排复习</span>
       <button class="link" id="dStar">☆ 加入生词本</button>
     </div>
@@ -1046,7 +1046,137 @@ const WORDS = [
   {w:"Slip", ipa:"/slɪp/", pos:"v. / n.", def:"滑倒；溜走 / 差错", ex:"Be careful not to slip on the wet floor.", exZh:"小心别在湿滑的地上滑倒。"},
   {w:"File", ipa:"/faɪl/", pos:"n. / v.", def:"文件，档案 / 归档", ex:"Please save the file before you leave.", exZh:"离开前请保存文件。"},
   {w:"Brilliant", ipa:"/ˈbrɪliənt/", pos:"adj.", def:"出色的；明亮的", ex:"She came up with a brilliant idea.", exZh:"她想出了一个绝妙的主意。"},
-  {w:"Rope", ipa:"/rəʊp/", pos:"n.", def:"绳子", ex:"They pulled the boat with a rope.", exZh:"他们用绳子拉船。"}
+  {w:"Rope", ipa:"/rəʊp/", pos:"n.", def:"绳子", ex:"They pulled the boat with a rope.", exZh:"他们用绳子拉船。"},
+  {w:"Unexpected", ipa:"/ˌʌnɪkˈspektɪd/", pos:"adj.", def:"出乎意料的，意外的", ex:"", exZh:""},
+  {w:"In a word", ipa:"/ɪn ə wɜːd/", pos:"phr.", def:"总之，简言之", ex:"", exZh:""},
+  {w:"In other words", ipa:"/ɪn ˈʌðə wɜːdz/", pos:"phr.", def:"换句话说", ex:"", exZh:""},
+  {w:"Meaningful", ipa:"/ˈmiːnɪŋfl/", pos:"adj.", def:"有意义的", ex:"", exZh:""},
+  {w:"Emotional", ipa:"/ɪˈməʊʃənl/", pos:"adj.", def:"情感的；情绪激动的", ex:"", exZh:""},
+  {w:"Benefit", ipa:"/ˈbenɪfɪt/", pos:"n. / v.", def:"好处，利益 / 有益于", ex:"", exZh:""},
+  {w:"These days", ipa:"/ðiːz deɪz/", pos:"phr.", def:"如今，现在", ex:"", exZh:""},
+  {w:"Ever-higher", ipa:"/ˈevə ˈhaɪə/", pos:"adj.", def:"越来越高的", ex:"", exZh:""},
+  {w:"Garb", ipa:"/ɡɑːb/", pos:"n.", def:"服装，装束", ex:"", exZh:""},
+  {w:"Attention", ipa:"/əˈtenʃn/", pos:"n.", def:"注意，注意力", ex:"", exZh:""},
+  {w:"Forced to do", ipa:"/fɔːst tuː duː/", pos:"phr.", def:"被迫做某事", ex:"", exZh:""},
+  {w:"Lecture", ipa:"/ˈlektʃə/", pos:"n. / v.", def:"讲座，讲课 / 讲课", ex:"", exZh:""},
+  {w:"Laptop", ipa:"/ˈlæptɒp/", pos:"n.", def:"笔记本电脑", ex:"", exZh:""},
+  {w:"Social media", ipa:"/ˈsəʊʃl ˈmiːdiə/", pos:"phr.", def:"社交媒体", ex:"", exZh:""},
+  {w:"Manage to do", ipa:"/ˈmænɪdʒ tuː duː/", pos:"phr.", def:"设法做成某事", ex:"", exZh:""},
+  {w:"Generation", ipa:"/ˌdʒenəˈreɪʃn/", pos:"n.", def:"一代人；产生", ex:"", exZh:""},
+  {w:"Perform", ipa:"/pəˈfɔːm/", pos:"v.", def:"表演；执行", ex:"", exZh:""},
+  {w:"Boundless", ipa:"/ˈbaʊndləs/", pos:"adj.", def:"无限的，无边无际的", ex:"", exZh:""},
+  {w:"Enthusiasm", ipa:"/ɪnˈθjuːziæzəm/", pos:"n.", def:"热情，热忱", ex:"", exZh:""},
+  {w:"Theatrical", ipa:"/θiˈætrɪkl/", pos:"adj.", def:"戏剧的；夸张的", ex:"", exZh:""},
+  {w:"Demonstration", ipa:"/ˌdemənˈstreɪʃn/", pos:"n.", def:"示范；示威；证明", ex:"", exZh:""},
+  {w:"Platform", ipa:"/ˈplætfɔːm/", pos:"n.", def:"平台；站台", ex:"", exZh:""},
+  {w:"Department", ipa:"/dɪˈpɑːtmənt/", pos:"n.", def:"部门；系", ex:"", exZh:""},
+  {w:"Extensive", ipa:"/ɪkˈstensɪv/", pos:"adj.", def:"广泛的，大量的", ex:"", exZh:""},
+  {w:"Extend", ipa:"/ɪkˈstend/", pos:"v.", def:"延伸；扩展", ex:"", exZh:""},
+  {w:"Taught", ipa:"/tɔːt/", pos:"v.", def:"教（teach 的过去式、过去分词）", ex:"", exZh:""},
+  {w:"Start", ipa:"/stɑːt/", pos:"v. / n.", def:"开始 / 开端", ex:"", exZh:""},
+  {w:"Struggle to do", ipa:"/ˈstrʌɡl tuː duː/", pos:"phr.", def:"努力做某事", ex:"", exZh:""},
+  {w:"Prior to", ipa:"/ˈpraɪə tuː/", pos:"phr.", def:"在……之前", ex:"", exZh:""},
+  {w:"Junior", ipa:"/ˈdʒuːniə/", pos:"adj. / n.", def:"年少的；大三的 / 大三学生", ex:"", exZh:""},
+  {w:"Majoring in", ipa:"/ˈmeɪdʒərɪŋ ɪn/", pos:"phr.", def:"主修……", ex:"", exZh:""},
+  {w:"Be committed to", ipa:"/bi kəˈmɪtɪd tuː/", pos:"phr.", def:"致力于，承诺", ex:"", exZh:""},
+  {w:"When it comes to", ipa:"/wen ɪt kʌmz tuː/", pos:"phr.", def:"谈到，涉及", ex:"", exZh:""},
+  {w:"Impression", ipa:"/ɪmˈpreʃn/", pos:"n.", def:"印象", ex:"", exZh:""},
+  {w:"Bond", ipa:"/bɒnd/", pos:"n. / v.", def:"纽带；债券 / 建立联系", ex:"", exZh:""},
+  {w:"Semester", ipa:"/sɪˈmestə/", pos:"n.", def:"学期", ex:"", exZh:""},
+  {w:"Adjust", ipa:"/əˈdʒʌst/", pos:"v.", def:"调整，适应", ex:"", exZh:""},
+  {w:"Approach", ipa:"/əˈprəʊtʃ/", pos:"n. / v.", def:"方法；接近 / 接近", ex:"", exZh:""},
+  {w:"Engage", ipa:"/ɪnˈɡeɪdʒ/", pos:"v.", def:"参与；吸引", ex:"", exZh:""},
+  {w:"Approachable", ipa:"/əˈprəʊtʃəbl/", pos:"adj.", def:"平易近人的", ex:"", exZh:""},
+  {w:"Instruction", ipa:"/ɪnˈstrʌkʃn/", pos:"n.", def:"指示；教学", ex:"", exZh:""},
+  {w:"Interactive", ipa:"/ˌɪntərˈæktɪv/", pos:"adj.", def:"互动的", ex:"", exZh:""},
+  {w:"Definitely", ipa:"/ˈdefɪnətli/", pos:"adv.", def:"肯定地，明确地", ex:"", exZh:""},
+  {w:"Install", ipa:"/ɪnˈstɔːl/", pos:"v.", def:"安装", ex:"", exZh:""},
+  {w:"In force", ipa:"/ɪn fɔːs/", pos:"phr.", def:"生效；大批地", ex:"", exZh:""},
+  {w:"Speeder", ipa:"/ˈspiːdə/", pos:"n.", def:"超速者", ex:"", exZh:""},
+  {w:"Advocate", ipa:"/ˈædvəkeɪt/", pos:"v. / n.", def:"提倡 / 拥护者", ex:"", exZh:""},
+  {w:"Nonprofit", ipa:"/ˌnɒnˈprɒfɪt/", pos:"adj.", def:"非营利的", ex:"", exZh:""},
+  {w:"Mix", ipa:"/mɪks/", pos:"v. / n.", def:"混合 / 混合物", ex:"", exZh:""},
+  {w:"Would rather do", ipa:"/wʊd ˈrɑːðə duː/", pos:"phr.", def:"宁愿做", ex:"", exZh:""},
+  {w:"Redesign", ipa:"/ˌriːdɪˈzaɪn/", pos:"v.", def:"重新设计", ex:"", exZh:""},
+  {w:"Discourage", ipa:"/dɪsˈkʌrɪdʒ/", pos:"v.", def:"使泄气；劝阻", ex:"", exZh:""},
+  {w:"Bicyclist", ipa:"/ˈbaɪsɪklɪst/", pos:"n.", def:"骑自行车的人", ex:"", exZh:""},
+  {w:"Sharply", ipa:"/ˈʃɑːpli/", pos:"adv.", def:"急剧地；尖锐地", ex:"", exZh:""},
+  {w:"Slowdown", ipa:"/ˈsləʊdaʊn/", pos:"n.", def:"减速，放缓", ex:"", exZh:""},
+  {w:"Critic", ipa:"/ˈkrɪtɪk/", pos:"n.", def:"批评家，评论家", ex:"", exZh:""},
+  {w:"Burden", ipa:"/ˈbɜːdn/", pos:"n. / v.", def:"负担 / 使负担", ex:"", exZh:""},
+  {w:"Chief executive officer", ipa:"/tʃiːf ɪɡˈzekjətɪv ˈɒfɪsə/", pos:"phr.", def:"首席执行官", ex:"", exZh:""},
+  {w:"Association", ipa:"/əˌsəʊsiˈeɪʃn/", pos:"n.", def:"协会；关联", ex:"", exZh:""},
+  {w:"Scale", ipa:"/skeɪl/", pos:"n.", def:"规模；比例；刻度", ex:"", exZh:""},
+  {w:"Automated", ipa:"/ˈɔːtəmeɪtɪd/", pos:"adj.", def:"自动化的", ex:"", exZh:""},
+  {w:"Fill in the blank", ipa:"/fɪl ɪn ðə blæŋk/", pos:"phr.", def:"填空", ex:"", exZh:""},
+  {w:"Arrange", ipa:"/əˈreɪndʒ/", pos:"v.", def:"安排；排列", ex:"", exZh:""},
+  {w:"Fair", ipa:"/feə/", pos:"adj. / n.", def:"公平的 / 集市", ex:"", exZh:""},
+  {w:"Speeding ticket", ipa:"/ˈspiːdɪŋ ˈtɪkɪt/", pos:"phr.", def:"超速罚单", ex:"", exZh:""},
+  {w:"Objection", ipa:"/əbˈdʒekʃn/", pos:"n.", def:"反对，异议", ex:"", exZh:""},
+  {w:"Doubtful", ipa:"/ˈdaʊtfl/", pos:"adj.", def:"怀疑的；不确定的", ex:"", exZh:""},
+  {w:"Reduce", ipa:"/rɪˈdjuːs/", pos:"v.", def:"减少，降低", ex:"", exZh:""},
+  {w:"State", ipa:"/steɪt/", pos:"n. / v.", def:"状态；州 / 陈述", ex:"", exZh:""},
+  {w:"Sponsor", ipa:"/ˈspɒnsə/", pos:"n. / v.", def:"赞助商 / 赞助", ex:"", exZh:""},
+  {w:"Authorize", ipa:"/ˈɔːθəraɪz/", pos:"v.", def:"授权，批准", ex:"", exZh:""},
+  {w:"Authority", ipa:"/ɔːˈθɒrəti/", pos:"n.", def:"权威；当局", ex:"", exZh:""},
+  {w:"Emotion", ipa:"/ɪˈməʊʃn/", pos:"n.", def:"情感，情绪", ex:"", exZh:""},
+  {w:"Treat", ipa:"/triːt/", pos:"v.", def:"对待；治疗", ex:"", exZh:""},
+  {w:"Immediately", ipa:"/ɪˈmiːdiətli/", pos:"adv.", def:"立即，马上", ex:"", exZh:""},
+  {w:"Close to", ipa:"/kləʊs tuː/", pos:"phr.", def:"接近，靠近", ex:"", exZh:""},
+  {w:"Pill", ipa:"/pɪl/", pos:"n.", def:"药丸", ex:"", exZh:""},
+  {w:"Frightening", ipa:"/ˈfraɪtnɪŋ/", pos:"adj.", def:"令人恐惧的", ex:"", exZh:""},
+  {w:"Argument", ipa:"/ˈɑːɡjumənt/", pos:"n.", def:"争论；论点", ex:"", exZh:""},
+  {w:"Painful", ipa:"/ˈpeɪnfl/", pos:"adj.", def:"疼痛的；痛苦的", ex:"", exZh:""},
+  {w:"Destroy", ipa:"/dɪˈstrɔɪ/", pos:"v.", def:"摧毁，破坏", ex:"", exZh:""},
+  {w:"Suffer from", ipa:"/ˈsʌfə frəm/", pos:"phr.", def:"遭受，患……病", ex:"", exZh:""},
+  {w:"Relieve", ipa:"/rɪˈliːv/", pos:"v.", def:"缓解，减轻", ex:"", exZh:""},
+  {w:"Suffering", ipa:"/ˈsʌfərɪŋ/", pos:"n.", def:"痛苦，苦难", ex:"", exZh:""},
+  {w:"Identity", ipa:"/aɪˈdentəti/", pos:"n.", def:"身份；特性", ex:"", exZh:""},
+  {w:"Indoor", ipa:"/ˈɪndɔː/", pos:"adj.", def:"室内的", ex:"", exZh:""},
+  {w:"Collect", ipa:"/kəˈlekt/", pos:"v.", def:"收集；收取", ex:"", exZh:""},
+  {w:"Depressed", ipa:"/dɪˈprest/", pos:"adj.", def:"沮丧的；萧条的", ex:"", exZh:""},
+  {w:"One way or another", ipa:"/wʌn weɪ ɔːr əˈnʌðə/", pos:"phr.", def:"无论如何，不管怎样", ex:"", exZh:""},
+  {w:"Tend to", ipa:"/tend tuː/", pos:"phr.", def:"倾向于，往往", ex:"", exZh:""},
+  {w:"Accordingly", ipa:"/əˈkɔːdɪŋli/", pos:"adv.", def:"因此；相应地", ex:"", exZh:""},
+  {w:"Analyze", ipa:"/ˈænəlaɪz/", pos:"v.", def:"分析", ex:"", exZh:""},
+  {w:"Predict", ipa:"/prɪˈdɪkt/", pos:"v.", def:"预测", ex:"", exZh:""},
+  {w:"Professional", ipa:"/prəˈfeʃənl/", pos:"adj. / n.", def:"专业的 / 专业人士", ex:"", exZh:""},
+  {w:"Get prepared for", ipa:"/ɡet prɪˈpeəd fɔː/", pos:"phr.", def:"为……做好准备", ex:"", exZh:""},
+  {w:"Accurate", ipa:"/ˈækjərət/", pos:"adj.", def:"准确的", ex:"", exZh:""},
+  {w:"Wake up", ipa:"/weɪk ʌp/", pos:"phr.", def:"醒来；唤醒", ex:"", exZh:""},
+  {w:"Quarter of", ipa:"/ˈkwɔːtə ɒv/", pos:"phr.", def:"……的四分之一", ex:"", exZh:""},
+  {w:"Original", ipa:"/əˈrɪdʒənl/", pos:"adj. / n.", def:"原始的；原创的 / 原件", ex:"", exZh:""},
+  {w:"Restore", ipa:"/rɪˈstɔː/", pos:"v.", def:"恢复；修复", ex:"", exZh:""},
+  {w:"Vivid", ipa:"/ˈvɪvɪd/", pos:"adj.", def:"生动的；鲜艳的", ex:"", exZh:""},
+  {w:"Apply to", ipa:"/əˈplaɪ tuː/", pos:"phr.", def:"适用于；向……申请", ex:"", exZh:""},
+  {w:"Dirt", ipa:"/dɜːt/", pos:"n.", def:"污垢，泥土", ex:"", exZh:""},
+  {w:"Spray", ipa:"/spreɪ/", pos:"v. / n.", def:"喷洒 / 喷雾", ex:"", exZh:""},
+  {w:"Preserve", ipa:"/prɪˈzɜːv/", pos:"v.", def:"保护，保存", ex:"", exZh:""},
+  {w:"Liquid", ipa:"/ˈlɪkwɪd/", pos:"n. / adj.", def:"液体 / 液态的", ex:"", exZh:""},
+  {w:"Reveal", ipa:"/rɪˈviːl/", pos:"v.", def:"揭示，透露", ex:"", exZh:""},
+  {w:"Disappear", ipa:"/ˌdɪsəˈpɪə/", pos:"v.", def:"消失", ex:"", exZh:""},
+  {w:"Be exposed to", ipa:"/bi ɪkˈspəʊzd tuː/", pos:"phr.", def:"暴露于；接触", ex:"", exZh:""},
+  {w:"A set of measurements", ipa:"/ə set ɒv ˈmeʒəmənts/", pos:"phr.", def:"一组测量数据", ex:"", exZh:""},
+  {w:"Construction", ipa:"/kənˈstrʌkʃn/", pos:"n.", def:"建设；结构", ex:"", exZh:""},
+  {w:"Rule", ipa:"/ruːl/", pos:"n. / v.", def:"规则 / 统治", ex:"", exZh:""},
+  {w:"Accomplished", ipa:"/əˈkʌmplɪʃt/", pos:"adj.", def:"有成就的，熟练的", ex:"", exZh:""},
+  {w:"Give it away", ipa:"/ɡɪv ɪt əˈweɪ/", pos:"phr.", def:"送掉；泄露", ex:"", exZh:""},
+  {w:"Punishment", ipa:"/ˈpʌnɪʃmənt/", pos:"n.", def:"惩罚", ex:"", exZh:""},
+  {w:"Colleague", ipa:"/ˈkɒliːɡ/", pos:"n.", def:"同事", ex:"", exZh:""},
+  {w:"Suspected", ipa:"/səˈspektɪd/", pos:"adj.", def:"可疑的；被怀疑的", ex:"", exZh:""},
+  {w:"Press release", ipa:"/pres rɪˈliːs/", pos:"phr.", def:"新闻稿", ex:"", exZh:""},
+  {w:"Senior", ipa:"/ˈsiːniə/", pos:"adj. / n.", def:"年长的；高级的 / 大四学生", ex:"", exZh:""},
+  {w:"Distinguish", ipa:"/dɪˈstɪŋɡwɪʃ/", pos:"v.", def:"区分，辨别", ex:"", exZh:""},
+  {w:"Demonstrate", ipa:"/ˈdemənstreɪt/", pos:"v.", def:"证明；演示", ex:"", exZh:""},
+  {w:"Frown", ipa:"/fraʊn/", pos:"v. / n.", def:"皱眉 / 皱眉", ex:"", exZh:""},
+  {w:"Negative", ipa:"/ˈneɡətɪv/", pos:"adj.", def:"消极的；否定的", ex:"", exZh:""},
+  {w:"Positive", ipa:"/ˈpɒzətɪv/", pos:"adj.", def:"积极的；肯定的", ex:"", exZh:""},
+  {w:"Spot", ipa:"/spɒt/", pos:"n. / v.", def:"地点；斑点 / 发现", ex:"", exZh:""},
+  {w:"Associate with", ipa:"/əˈsəʊʃieɪt wɪð/", pos:"phr.", def:"与……联系", ex:"", exZh:""},
+  {w:"Debate", ipa:"/dɪˈbeɪt/", pos:"n. / v.", def:"辩论", ex:"", exZh:""},
+  {w:"Facial expression", ipa:"/ˈfeɪʃl ɪkˈspreʃn/", pos:"phr.", def:"面部表情", ex:"", exZh:""},
+  {w:"Indicate", ipa:"/ˈɪndɪkeɪt/", pos:"v.", def:"表明，指示", ex:"", exZh:""},
+  {w:"Furry", ipa:"/ˈfɜːri/", pos:"adj.", def:"毛茸茸的", ex:"", exZh:""}
 ];
 
 const GRAMMAR = [
@@ -1139,7 +1269,8 @@ const GRAMMAR = [
 /* =========================================================
    状态 / 存储
    ========================================================= */
-const KEY = "shici.vocab.v1";
+const KEY = "vocab.app.v2";
+const OLD_KEY = "shici.vocab.v1";
 const DAY = 86400000;
 const MIN = 60000;
 const IV = [0, 5/1440, 30/1440, 0.5, 1, 2, 4, 7, 15, 30]; // 艾宾浩斯复习节点（天）
@@ -1153,17 +1284,22 @@ let storageOK = true;
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const obj = JSON.parse(raw);
+    const legacy = raw ? null : localStorage.getItem(OLD_KEY);
+    const src = raw || legacy;
+    if (src) {
+      const obj = JSON.parse(src);
       S = Object.assign(defaultState(), obj);
       S.settings = Object.assign({ dailyNew: 10, masterN: 3, autoSpeak: true, showIpa: true, starOnlyUnmastered: true, theme: "light" }, obj.settings || {});
+      if (legacy) localStorage.setItem(KEY, src);
     }
   } catch (e) { storageOK = false; }
   ensureDay();
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
-  catch (e) { storageOK = false; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    localStorage.removeItem(OLD_KEY);
+  } catch (e) { storageOK = false; }
 }
 function todayKey(d = new Date()) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1427,8 +1563,8 @@ function showCard() {
   $("exampleBox").classList.toggle("hidden", !w.ex);
   const prod = st.prod || 0;
   $("prodText").innerHTML = prod >= masterN()
-    ? "拼写 / 汉译英 <b>" + prod + " / " + masterN() + "</b> · 已学习成功 ✓"
-    : "拼写 / 汉译英正确 <b>" + prod + " / " + masterN() + "</b> 次后判定学习成功";
+    ? "测试答对 <b>" + prod + " / " + masterN() + "</b> · 已学习成功 ✓"
+    : "测试答对 <b>" + prod + " / " + masterN() + "</b> 次后判定学习成功";
   $("starToggle").textContent = st.star ? "★" : "☆";
   $("starToggle").style.color = st.star ? "#f59e0b" : "";
   $("revealBox").classList.remove("hidden");
@@ -1591,7 +1727,7 @@ function openDetail(i) {
   $("dNote").value = st.note || "";
   $("dSeen").textContent = "学习 " + (st.seen || 0) + " 次";
   const prod = st.prod || 0;
-  $("dProd").textContent = "拼写 / 汉译英 " + prod + " / " + masterN() + (prod >= masterN() ? " · 已学习成功" : "");
+  $("dProd").textContent = "测试答对 " + prod + " / " + masterN() + (prod >= masterN() ? " · 已学习成功" : "");
   $("dNext").textContent = st.seen
     ? (st.due <= Date.now() ? "已到复习时间" : "下次复习：" + humanGap(st.due - Date.now())) + " · 记忆阶段 " + (st.b || 0) + "/9"
     : "尚未安排复习";
@@ -1620,7 +1756,7 @@ function quizPoolSize() {
 function renderQuizSetup() {
   const n = quizPoolSize();
   $("quizPoolNote").textContent = n > 0
-    ? "可出题范围：已学 " + n + " 词 · 拼写或汉译英答对 " + masterN() + " 次即判定学习成功"
+    ? "可出题范围：已学 " + n + " 词 · 任意测试答对 " + masterN() + " 次即判定学习成功"
     : "尚未学习，将从全部 " + WORDS.length + " 词中随机出题";
   const starN = WORDS.filter((_, i) => wstate(i).star && (!S.settings.starOnlyUnmastered || (wstate(i).prod || 0) < masterN())).length;
   if ($("starCountHint")) $("starCountHint").textContent = starN;
@@ -1747,17 +1883,27 @@ function showQuestion() {
     body.appendChild(opts);
   }
 }
-function bumpProd(i) {
+function applyQuizResult(i, correct) {
   const st = wstate(i);
+  const day = ensureDay();
   if (!st.seen) st.seen = 1;
   const before = st.prod || 0;
-  st.prod = before + 1;
-  save();
-  if (before < masterN() && st.prod >= masterN()) {
-    toast("「" + WORDS[i].w + "」已学习成功 🎉");
-    return true;
+  if (correct) {
+    st.ok = (st.ok || 0) + 1;
+    day.ok++;
+    st.prod = before + 1;
+    st.b = Math.min(9, (st.b || 0) + 1);
+    st.due = Date.now() + IV[st.b] * DAY;
+  } else {
+    st.bad = (st.bad || 0) + 1;
+    day.bad++;
+    st.b = 1;
+    st.due = Date.now() + IV[1] * DAY;
+    if (!quiz.wrong.includes(i)) quiz.wrong.push(i);
   }
-  return false;
+  S.recent = [i, ...S.recent.filter(x => x !== i)].slice(0, 8);
+  save();
+  return { mastered: correct && before < masterN() && st.prod >= masterN(), prod: st.prod };
 }
 function submitSpell() {
   const input = $("spellInput");
@@ -1770,21 +1916,17 @@ function submitSpell() {
   input.disabled = true;
   input.classList.add(good ? "good" : "bad");
   $("spellSubmit").disabled = true;
-  const day = ensureDay();
   const fb = $("quizFeedback");
   if (good) {
-    quiz.score++; wstate(q.i).ok++; day.ok++;
-    const done = bumpProd(q.i);
+    quiz.score++;
+    const r = applyQuizResult(q.i, true);
     fb.className = "feedback ok";
-    fb.innerHTML = "回答正确 ✓" + (done
-      ? " · 该词已学习成功 🎉"
-      : " · 拼写正确 " + (wstate(q.i).prod || 0) + " / " + masterN());
+    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + (r.mastered ? " · 该词已学习成功 🎉" : "");
     fb.classList.remove("hidden");
   } else {
-    wstate(q.i).bad++; day.bad++;
-    markWrong(q.i);
+    applyQuizResult(q.i, false);
     fb.className = "feedback no";
-    fb.innerHTML = "正确答案：<b>" + esc(w.w) + "</b>";
+    fb.innerHTML = "正确答案：<b>" + esc(w.w) + "</b> · 已安排 5 分钟后复习";
     fb.classList.remove("hidden");
   }
   $("quizScore").textContent = quiz.score + " / " + (quiz.i + 1);
@@ -1797,39 +1939,26 @@ function answerChoice(btn, j) {
   const correct = j === q.i;
   quiz.answered = true;
   $$("#quizBody .option").forEach(b => b.disabled = true);
-  const day = ensureDay();
   const fb = $("quizFeedback");
   if (correct) {
-    quiz.score++; btn.classList.add("correct"); wstate(q.i).ok++; day.ok++;
-    let extra = "";
-    if (!q.askWord) {
-      const done = bumpProd(q.i);
-      extra = done
-        ? " · 该词已学习成功 🎉"
-        : " · 汉译英正确 " + (wstate(q.i).prod || 0) + " / " + masterN();
-    }
-    fb.className = "feedback ok"; fb.innerHTML = "回答正确 ✓" + extra;
+    quiz.score++;
+    btn.classList.add("correct");
+    const r = applyQuizResult(q.i, true);
+    fb.className = "feedback ok";
+    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + (r.mastered ? " · 该词已学习成功 🎉" : "");
   } else {
     btn.classList.add("wrong");
     $$("#quizBody .option").forEach(b => {
       if (q.askWord ? b.textContent === WORDS[q.i].def : b.textContent === WORDS[q.i].w) b.classList.add("correct");
     });
-    wstate(q.i).bad++; day.bad++;
-    markWrong(q.i);
-    fb.className = "feedback no"; fb.innerHTML = "正确答案：<b>" + (q.askWord ? esc(WORDS[q.i].def) : esc(WORDS[q.i].w)) + "</b>";
+    applyQuizResult(q.i, false);
+    fb.className = "feedback no";
+    fb.innerHTML = "正确答案：<b>" + (q.askWord ? esc(WORDS[q.i].def) : esc(WORDS[q.i].w)) + "</b> · 已安排 5 分钟后复习";
   }
   fb.classList.remove("hidden");
   $("quizScore").textContent = quiz.score + " / " + (quiz.i + 1);
   $("quizNext").classList.remove("hidden");
   $("quizNext").focus();
-}
-function markWrong(i) {
-  const st = wstate(i);
-  st.b = 1;
-  st.due = Date.now() + 10 * MIN;
-  st.seen = Math.max(1, st.seen);
-  if (!quiz.wrong.includes(i)) quiz.wrong.push(i);
-  save();
 }
 function nextQuestion() {
   quiz.i++;
@@ -1910,7 +2039,8 @@ function renderForecast() {
 /* =========================================================
    语法专项
    ========================================================= */
-const GKEY = "shici.grammar.v1";
+const GKEY = "grammar.app.v2";
+const OLD_GKEY = "shici.grammar.v1";
 const LETTERS = ["A", "B", "C", "D"];
 const GRAMMAR_RULES = [
   { t: "主将从现", m: "时间 / 条件状语从句用一般现在时表将来。", e: "If it rains tomorrow, we will stay at home." },
@@ -1936,14 +2066,20 @@ let gquiz = null;
 function loadGrammar() {
   try {
     const raw = localStorage.getItem(GKEY);
-    if (raw) {
-      const obj = JSON.parse(raw);
+    const legacy = raw ? null : localStorage.getItem(OLD_GKEY);
+    const src = raw || legacy;
+    if (src) {
+      const obj = JSON.parse(src);
       G = { rec: obj.rec || {}, wrong: obj.wrong || {} };
+      if (legacy) localStorage.setItem(GKEY, src);
     }
   } catch (e) { /* ignore */ }
 }
 function saveGrammar() {
-  try { localStorage.setItem(GKEY, JSON.stringify(G)); } catch (e) { /* ignore */ }
+  try {
+    localStorage.setItem(GKEY, JSON.stringify(G));
+    localStorage.removeItem(OLD_GKEY);
+  } catch (e) { /* ignore */ }
 }
 function grammarStats() {
   let done = 0, right = 0, total = 0, due = 0;
@@ -2304,7 +2440,7 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
   $("masterN").onchange = (e) => {
     S.settings.masterN = Number(e.target.value);
     save(); renderStats();
-    toast("已设置：拼写 / 汉译英答对 " + e.target.value + " 次判定学习成功");
+    toast("已设置：测试答对 " + e.target.value + " 次判定学习成功");
   };
   $("autoSpeak").onclick = () => {
     S.settings.autoSpeak = !S.settings.autoSpeak;
@@ -2312,11 +2448,11 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
     save();
   };
   $("exportBtn").onclick = () => {
-    const data = { app: "shici", version: 1, exportedAt: new Date().toISOString(), vocab: S, grammar: G };
+    const data = { app: "vocab", version: 2, exportedAt: new Date().toISOString(), vocab: S, grammar: G };
     const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "拾词备份-" + todayKey(new Date()) + ".json";
+    a.download = "词库备份-" + todayKey(new Date()) + ".json";
     a.click();
     URL.revokeObjectURL(a.href);
     toast("已导出备份文件");
