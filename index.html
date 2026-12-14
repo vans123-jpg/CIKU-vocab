@@ -517,6 +517,15 @@
         <h2>单词测试</h2>
         <p class="muted small">拼写、汉译英、英译汉、选择与生词本专项五种模式，每组最多 10 题；任意测试答对 3 次，该词才算学习成功，答错的词会自动进入复习队列。</p>
         <div class="field" style="margin:16px 0 4px">
+          <label>熟练度范围</label>
+          <div class="chips" id="profChips">
+            <button class="chip active" data-prof="all">全部</button>
+            <button class="chip" data-prof="1">生疏 <span id="profN1">0</span></button>
+            <button class="chip" data-prof="2">一般 <span id="profN2">0</span></button>
+            <button class="chip" data-prof="3">熟练 <span id="profN3">0</span></button>
+          </div>
+        </div>
+        <div class="field" style="margin:16px 0 4px">
           <label>题目音标</label>
           <div class="chips" id="ipaChips">
             <button class="chip active" data-ipa="on">显示音标</button>
@@ -1511,7 +1520,7 @@ const MIN = 60000;
 const IV = [0, 5/1440, 30/1440, 0.5, 1, 2, 4, 7, 15, 30]; // 艾宾浩斯复习节点（天）
 
 const defaultState = () => ({
-  data: {}, days: {}, settings: { dailyNew: 10, masterN: 3, autoSpeak: true, showIpa: true, starOnlyUnmastered: true, theme: "light" }, recent: []
+  data: {}, days: {}, settings: { dailyNew: 10, masterN: 3, autoSpeak: true, showIpa: true, starOnlyUnmastered: true, profFilter: "all", theme: "light" }, recent: []
 });
 let S = defaultState();
 let storageOK = true;
@@ -1524,7 +1533,7 @@ function load() {
     if (src) {
       const obj = JSON.parse(src);
       S = Object.assign(defaultState(), obj);
-      S.settings = Object.assign({ dailyNew: 10, masterN: 3, autoSpeak: true, showIpa: true, starOnlyUnmastered: true, theme: "light" }, obj.settings || {});
+      S.settings = Object.assign({ dailyNew: 10, masterN: 3, autoSpeak: true, showIpa: true, starOnlyUnmastered: true, profFilter: "all", theme: "light" }, obj.settings || {});
       if (legacy) localStorage.setItem(KEY, src);
     }
   } catch (e) { storageOK = false; }
@@ -1988,11 +1997,29 @@ function shuffled(arr) {
 function quizPoolSize() {
   return WORDS.filter((_, i) => wstate(i).seen > 0).length;
 }
+const PROF_LABELS = { 1: "生疏", 2: "一般", 3: "熟练" };
+function profLevel(i) {
+  const st = wstate(i);
+  if (!st.seen) return 0;
+  const prod = st.prod || 0, b = st.b || 0;
+  if (prod >= masterN() && b >= 5) return 3;
+  if (prod >= Math.max(1, Math.ceil(masterN() / 2)) || b >= 3) return 2;
+  return 1;
+}
+function profLabel(level) { return PROF_LABELS[level] || "未学"; }
 function renderQuizSetup() {
   const n = quizPoolSize();
+  const pf = S.settings.profFilter || "all";
+  const pfText = pf === "all" ? "全部" : profLabel(Number(pf));
   $("quizPoolNote").textContent = n > 0
-    ? "可出题范围：已学 " + n + " 词 · 任意测试答对 " + masterN() + " 次即判定学习成功"
+    ? "可出题范围：已学 " + n + " 词 · 熟练度：" + pfText + " · 任意测试答对 " + masterN() + " 次即判定学习成功"
     : "尚未学习，将从全部 " + WORDS.length + " 词中随机出题";
+  const counts = { 1: 0, 2: 0, 3: 0 };
+  WORDS.forEach((_, i) => { const l = profLevel(i); if (l) counts[l]++; });
+  $("profN1").textContent = counts[1];
+  $("profN2").textContent = counts[2];
+  $("profN3").textContent = counts[3];
+  $$("#profChips .chip").forEach(c => c.classList.toggle("active", c.dataset.prof === pf));
   const starN = WORDS.filter((_, i) => wstate(i).star && (!S.settings.starOnlyUnmastered || (wstate(i).prod || 0) < masterN())).length;
   if ($("starCountHint")) $("starCountHint").textContent = starN;
   $("quizSetup").classList.remove("hidden");
@@ -2033,6 +2060,15 @@ function startQuiz(kind) {
   if (kind === "spell") {
     const spellable = pool.filter(i => spellableWord(WORDS[i].w));
     if (spellable.length) pool = spellable;
+  }
+  const pf = S.settings.profFilter || "all";
+  if (pf !== "all") {
+    const filtered = pool.filter(i => profLevel(i) === Number(pf));
+    if (!filtered.length) {
+      toast("「" + profLabel(Number(pf)) + "」范围内暂时没有可测的词");
+      return;
+    }
+    pool = filtered;
   }
   const picked = shuffled(pool).slice(0, Math.min(10, pool.length));
   const qs = picked.map(i => {
@@ -2156,12 +2192,12 @@ function submitSpell() {
     quiz.score++;
     const r = applyQuizResult(q.i, true);
     fb.className = "feedback ok";
-    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + (r.mastered ? " · 该词已学习成功 🎉" : "");
+    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + " · 熟练度：" + profLabel(profLevel(q.i)) + (r.mastered ? " · 该词已学习成功 🎉" : "");
     fb.classList.remove("hidden");
   } else {
     applyQuizResult(q.i, false);
     fb.className = "feedback no";
-    fb.innerHTML = "正确答案：<b>" + esc(w.w) + "</b> · 已安排 5 分钟后复习";
+    fb.innerHTML = "正确答案：<b>" + esc(w.w) + "</b> · 已安排 5 分钟后复习 · 熟练度：" + profLabel(profLevel(q.i));
     fb.classList.remove("hidden");
   }
   $("quizScore").textContent = quiz.score + " / " + (quiz.i + 1);
@@ -2180,7 +2216,7 @@ function answerChoice(btn, j) {
     btn.classList.add("correct");
     const r = applyQuizResult(q.i, true);
     fb.className = "feedback ok";
-    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + (r.mastered ? " · 该词已学习成功 🎉" : "");
+    fb.innerHTML = "回答正确 ✓ · 测试答对 " + r.prod + " / " + masterN() + " · 熟练度：" + profLabel(profLevel(q.i)) + (r.mastered ? " · 该词已学习成功 🎉" : "");
   } else {
     btn.classList.add("wrong");
     $$("#quizBody .option").forEach(b => {
@@ -2188,7 +2224,7 @@ function answerChoice(btn, j) {
     });
     applyQuizResult(q.i, false);
     fb.className = "feedback no";
-    fb.innerHTML = "正确答案：<b>" + (q.askWord ? esc(WORDS[q.i].def) : esc(WORDS[q.i].w)) + "</b> · 已安排 5 分钟后复习";
+    fb.innerHTML = "正确答案：<b>" + (q.askWord ? esc(WORDS[q.i].def) : esc(WORDS[q.i].w)) + "</b> · 已安排 5 分钟后复习 · 熟练度：" + profLabel(profLevel(q.i));
   }
   fb.classList.remove("hidden");
   $("quizScore").textContent = quiz.score + " / " + (quiz.i + 1);
@@ -2604,6 +2640,12 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
     toast(S.settings.starOnlyUnmastered ? "生词本：只练未掌握" : "生词本：全部生词");
   });
   syncStarChips();
+  $$("#profChips .chip").forEach(c => c.onclick = () => {
+    S.settings.profFilter = c.dataset.prof;
+    save();
+    renderQuizSetup();
+    toast("熟练度范围：" + (c.dataset.prof === "all" ? "全部" : profLabel(Number(c.dataset.prof))));
+  });
   $("btnPlan").onclick = () => startStudy("plan");
   $("appVer").textContent = "v2026-12-10 · " + WORDS.length + " 词";
   $("refreshBtn").onclick = async () => {
