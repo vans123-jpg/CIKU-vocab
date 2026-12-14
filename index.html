@@ -521,8 +521,9 @@
           <div class="chips" id="profChips">
             <button class="chip active" data-prof="all">全部</button>
             <button class="chip" data-prof="1">生疏 <span id="profN1">0</span></button>
-            <button class="chip" data-prof="2">一般 <span id="profN2">0</span></button>
-            <button class="chip" data-prof="3">熟练 <span id="profN3">0</span></button>
+            <button class="chip" data-prof="2">模糊 <span id="profN2">0</span></button>
+            <button class="chip" data-prof="3">认识 <span id="profN3">0</span></button>
+            <button class="chip" data-prof="4">熟练 <span id="profN4">0</span></button>
           </div>
         </div>
         <div class="field" style="margin:16px 0 4px">
@@ -1997,28 +1998,46 @@ function shuffled(arr) {
 function quizPoolSize() {
   return WORDS.filter((_, i) => wstate(i).seen > 0).length;
 }
-const PROF_LABELS = { 1: "生疏", 2: "一般", 3: "熟练" };
+const PROF_LABELS = { 1: "生疏", 2: "模糊", 3: "认识", 4: "熟练" };
 function profLevel(i) {
   const st = wstate(i);
   if (!st.seen) return 0;
   const prod = st.prod || 0, b = st.b || 0;
-  if (prod >= masterN() && b >= 5) return 3;
-  if (prod >= Math.max(1, Math.ceil(masterN() / 2)) || b >= 3) return 2;
+  if (b >= 7 && prod >= masterN()) return 4;
+  if (b >= 5) return 3;
+  if (b >= 3) return 2;
   return 1;
 }
 function profLabel(level) { return PROF_LABELS[level] || "未学"; }
+function quizOrder(pool) {
+  const now = Date.now();
+  return pool.slice().sort((a, b) => {
+    const A = wstate(a), B = wstate(b);
+    const ao = A.seen > 0 && A.due <= now ? 1 : 0;
+    const bo = B.seen > 0 && B.due <= now ? 1 : 0;
+    if (ao !== bo) return bo - ao;
+    const al = profLevel(a), bl = profLevel(b);
+    if (al !== bl) return al - bl;
+    const at = A.tq || 0, bt = B.tq || 0;
+    if (at !== bt) return at - bt;
+    const ad = A.due || 0, bd = B.due || 0;
+    if (ad !== bd) return ad - bd;
+    return Math.random() - 0.5;
+  });
+}
 function renderQuizSetup() {
   const n = quizPoolSize();
   const pf = S.settings.profFilter || "all";
   const pfText = pf === "all" ? "全部" : profLabel(Number(pf));
   $("quizPoolNote").textContent = n > 0
-    ? "可出题范围：已学 " + n + " 词 · 熟练度：" + pfText + " · 任意测试答对 " + masterN() + " 次即判定学习成功"
-    : "尚未学习，将从全部 " + WORDS.length + " 词中随机出题";
-  const counts = { 1: 0, 2: 0, 3: 0 };
+    ? "智能出题：到期复习优先 → 熟练度从低到高 → 最久未测；当前范围：" + pfText + " · 答对 " + masterN() + " 次判定学习成功"
+    : "尚未学习，将从全部 " + WORDS.length + " 词中按熟练度排序出题";
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
   WORDS.forEach((_, i) => { const l = profLevel(i); if (l) counts[l]++; });
   $("profN1").textContent = counts[1];
   $("profN2").textContent = counts[2];
   $("profN3").textContent = counts[3];
+  $("profN4").textContent = counts[4];
   $$("#profChips .chip").forEach(c => c.classList.toggle("active", c.dataset.prof === pf));
   const starN = WORDS.filter((_, i) => wstate(i).star && (!S.settings.starOnlyUnmastered || (wstate(i).prod || 0) < masterN())).length;
   if ($("starCountHint")) $("starCountHint").textContent = starN;
@@ -2070,7 +2089,7 @@ function startQuiz(kind) {
     }
     pool = filtered;
   }
-  const picked = shuffled(pool).slice(0, Math.min(10, pool.length));
+  const picked = quizOrder(pool).slice(0, Math.min(10, pool.length));
   const qs = picked.map(i => {
     let mode = kind;
     if (kind === "starred") mode = ["spell", "en2cn", "cn2en", "choice"][Math.floor(Math.random() * 4)];
@@ -2173,6 +2192,7 @@ function applyQuizResult(i, correct) {
     if (!quiz.wrong.includes(i)) quiz.wrong.push(i);
   }
   S.recent = [i, ...S.recent.filter(x => x !== i)].slice(0, 8);
+  st.tq = Date.now();
   save();
   return { mastered: correct && before < masterN() && st.prod >= masterN(), prod: st.prod };
 }
