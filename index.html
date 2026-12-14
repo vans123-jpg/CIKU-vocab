@@ -1,12 +1,15 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>英语词库与语法</title>
-<meta name="description" content="600 个专升本英语词条 + 84 道语法题，支持单词测试、语法专项、艾宾浩斯复习与生词本。">
+<meta name="description" content="634 个专升本英语词条 + 84 道语法题，支持单词测试、语法专项、艾宾浩斯复习与生词本。">
 <meta property="og:title" content="英语词库与语法">
-<meta property="og:description" content="304 词 + 68 道语法题，单词与语法一站式刷题。">
+<meta property="og:description" content="600 词 + 84 道语法题，单词与语法一站式刷题。">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4f46e5">
@@ -362,7 +365,7 @@
 <header class="topbar">
   <div class="brand">
     <div class="logo">英</div>
-    <div><b>英语词库</b><small>词库 · 语法 · <span id="brandCount">600</span> 词</small></div>
+    <div><b>英语词库</b><small>词库 · 语法 · <span id="brandCount">634</span> 词</small></div>
   </div>
   <nav class="tabs" id="tabs">
     <button data-view="home" class="active">首页</button>
@@ -700,6 +703,9 @@
             <button class="btn outline" id="exportBtn">导出</button>
             <button class="btn outline" id="importBtn">导入</button>
           </div>
+        </div>
+        <div class="set-row"><span>版本 <small id="appVer" style="color:var(--muted)"></small></span>
+          <button class="btn outline" id="refreshBtn">刷新到最新版</button>
         </div>
         <div class="set-row"><span>清空全部学习记录（不可恢复）</span>
           <button class="danger" id="resetBtn">清空数据</button>
@@ -1342,7 +1348,41 @@ const WORDS = [
   {w:"Mean", ipa:"/miːn/", pos:"adj.", def:"刻薄的；吝啬的", ex:"It's mean to laugh at others' mistakes.", exZh:"嘲笑别人的错误很刻薄。"},
   {w:"Heat", ipa:"/hiːt/", pos:"n. / v.", def:"热；高温 / 加热", ex:"The heat made everyone tired.", exZh:"炎热使每个人都感到疲倦。"},
   {w:"Remind", ipa:"/rɪˈmaɪnd/", pos:"v.", def:"提醒", ex:"Please remind me to call him tomorrow.", exZh:"请提醒我明天给他打电话。"},
-  {w:"At least", ipa:"/ət liːst/", pos:"phr.", def:"至少", ex:"You should sleep at least seven hours a night.", exZh:"你每晚至少应该睡七个小时。"}
+  {w:"At least", ipa:"/ət liːst/", pos:"phr.", def:"至少", ex:"You should sleep at least seven hours a night.", exZh:"你每晚至少应该睡七个小时。"},
+  {w:"Figure out", ipa:"/ˈfɪɡər aʊt/", pos:"phr.", def:"弄明白，算出", ex:"I can't figure out why the app is slow.", exZh:"我弄不明白为什么应用变慢了。"},
+  {w:"Reservation", ipa:"/ˌrezəˈveɪʃn/", pos:"n.", def:"预订；保留意见", ex:"I made a reservation for two at the restaurant.", exZh:"我在餐厅订了两个人的位子。"},
+  {w:"Forecast", ipa:"/ˈfɔːkɑːst/", pos:"n. / v.", def:"预报 / 预测", ex:"The weather forecast says it will rain tomorrow.", exZh:"天气预报说明天有雨。"},
+  {w:"Typically", ipa:"/ˈtɪpɪkli/", pos:"adv.", def:"通常，典型地", ex:"Children typically need eight hours of sleep.", exZh:"儿童通常需要八小时睡眠。"},
+  {w:"Former", ipa:"/ˈfɔːmə/", pos:"adj.", def:"前者的；以前的", ex:"The former president visited the school.", exZh:"前总统参观了这所学校。"},
+  {w:"Host", ipa:"/həʊst/", pos:"n. / v.", def:"主人；主持人 / 主办", ex:"She will host the party tonight.", exZh:"她今晚主持聚会。"},
+  {w:"Additional", ipa:"/əˈdɪʃənl/", pos:"adj.", def:"额外的，附加的", ex:"We need additional time to finish the work.", exZh:"我们需要额外的时间来完成工作。"},
+  {w:"Deal with", ipa:"/diːl wɪð/", pos:"phr.", def:"处理，应对", ex:"I have several emails to deal with.", exZh:"我有几封邮件要处理。"},
+  {w:"Prediction", ipa:"/prɪˈdɪkʃn/", pos:"n.", def:"预测，预言", ex:"His prediction turned out to be correct.", exZh:"他的预测结果是对的。"},
+  {w:"At risk", ipa:"/ət rɪsk/", pos:"phr.", def:"处于危险中", ex:"The animals are at risk from pollution.", exZh:"这些动物正面临污染的危险。"},
+  {w:"Ahead", ipa:"/əˈhed/", pos:"adv.", def:"在前面；提前", ex:"We have a long journey ahead.", exZh:"我们前面还有很长的路。"},
+  {w:"Particular", ipa:"/pəˈtɪkjələ/", pos:"adj.", def:"特定的；挑剔的", ex:"Is there a particular book you want?", exZh:"你有特别想要的书吗？"},
+  {w:"Household", ipa:"/ˈhaʊshəʊld/", pos:"n. / adj.", def:"家庭 / 家庭的", ex:"The average household spends more on food.", exZh:"普通家庭在食品上花费更多。"},
+  {w:"Force", ipa:"/fɔːs/", pos:"n. / v.", def:"力量；武力 / 迫使", ex:"The storm forced us to stay indoors.", exZh:"暴风雨迫使我们待在室内。"},
+  {w:"Manage", ipa:"/ˈmænɪdʒ/", pos:"v.", def:"设法做到；管理", ex:"She manages a team of ten people.", exZh:"她管理着一个十人团队。"},
+  {w:"Fan", ipa:"/fæn/", pos:"n.", def:"粉丝；风扇", ex:"He is a big fan of basketball.", exZh:"他是篮球迷。"},
+  {w:"Program", ipa:"/ˈprəʊɡræm/", pos:"n. / v.", def:"节目；程序 / 编程", ex:"This program helps students learn English.", exZh:"这个程序帮助学生学英语。"},
+  {w:"Hall", ipa:"/hɔːl/", pos:"n.", def:"大厅；礼堂", ex:"The meeting was held in the main hall.", exZh:"会议在主大厅举行。"},
+  {w:"Pull", ipa:"/pʊl/", pos:"v.", def:"拉，拖动", ex:"Please pull the door to open it.", exZh:"请拉门打开。"},
+  {w:"Compete", ipa:"/kəmˈpiːt/", pos:"v.", def:"竞争，比赛", ex:"Ten teams will compete for the prize.", exZh:"十支队伍将争夺奖品。"},
+  {w:"Complete", ipa:"/kəmˈpliːt/", pos:"v. / adj.", def:"完成 / 完整的", ex:"I need one more day to complete the report.", exZh:"我还需要一天来完成报告。"},
+  {w:"Enforcement", ipa:"/ɪnˈfɔːsmənt/", pos:"n.", def:"执行，实施", ex:"The enforcement of the new law begins next month.", exZh:"新法律的实施下个月开始。"},
+  {w:"Lawmaker", ipa:"/ˈlɔːmeɪkə/", pos:"n.", def:"立法者", ex:"Lawmakers voted for the new bill.", exZh:"立法者投票支持新法案。"},
+  {w:"Rise", ipa:"/raɪz/", pos:"v. / n.", def:"上升 / 上涨", ex:"Prices rise in winter.", exZh:"冬季物价上涨。"},
+  {w:"Arise", ipa:"/əˈraɪz/", pos:"v.", def:"出现，产生", ex:"Problems may arise during the trip.", exZh:"旅行中可能出现问题。"},
+  {w:"Advocacy", ipa:"/ˈædvəkəsi/", pos:"n.", def:"提倡，拥护", ex:"She works in animal advocacy.", exZh:"她从事动物保护倡导工作。"},
+  {w:"Desperate", ipa:"/ˈdespərət/", pos:"adj.", def:"绝望的；急切的", ex:"He was desperate for a job.", exZh:"他急切地想要一份工作。"},
+  {w:"Blank", ipa:"/blæŋk/", pos:"adj. / n.", def:"空白的 / 空白", ex:"Write your name in the blank.", exZh:"在空白处写上你的名字。"},
+  {w:"Warn", ipa:"/wɔːn/", pos:"v.", def:"警告，提醒", ex:"The doctor warned him not to smoke.", exZh:"医生警告他不要抽烟。"},
+  {w:"Calorie", ipa:"/ˈkæləri/", pos:"n.", def:"卡路里", ex:"This drink has very few calories.", exZh:"这种饮料热量很少。"},
+  {w:"Muscle", ipa:"/ˈmʌsl/", pos:"n.", def:"肌肉", ex:"Exercise helps build muscle.", exZh:"锻炼有助于增强肌肉。"},
+  {w:"Ripe", ipa:"/raɪp/", pos:"adj.", def:"成熟的", ex:"These bananas are ripe and sweet.", exZh:"这些香蕉熟了，很甜。"},
+  {w:"Mature", ipa:"/məˈtʃʊə/", pos:"adj. / v.", def:"成熟的 / 成熟", ex:"She is mature for her age.", exZh:"她比同龄人成熟。"},
+  {w:"Have a glance at", ipa:"/hæv ə ɡlɑːns æt/", pos:"phr.", def:"瞥一眼", ex:"Have a glance at the notes before class.", exZh:"上课前瞥一眼笔记。"}
 ];
 
 const GRAMMAR = [
@@ -2536,6 +2576,20 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
   });
   syncStarChips();
   $("btnPlan").onclick = () => startStudy("plan");
+  $("appVer").textContent = "v2026-12-10 · " + WORDS.length + " 词";
+  $("refreshBtn").onclick = async () => {
+    try {
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+    } catch (e) { /* ignore */ }
+    location.replace(location.pathname + "?v=" + Date.now());
+  };
 
   $$("#gCats .chip").forEach(c => c.onclick = () => {
     $$("#gCats .chip").forEach(x => x.classList.remove("active"));
@@ -2697,7 +2751,7 @@ bind();
 renderHome();
 if (!storageOK) toast("浏览器限制本地存储，本次学习记录可能无法保存");
 if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js?v=5").then((reg) => reg.update()).catch(() => {});
 }
 </script>
 </body>
