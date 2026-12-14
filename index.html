@@ -702,6 +702,7 @@
           <div style="display:flex;gap:8px">
             <button class="btn outline" id="exportBtn">导出</button>
             <button class="btn outline" id="importBtn">导入</button>
+            <button class="btn outline" id="importTextBtn">粘贴导入</button>
           </div>
         </div>
         <div class="set-row"><span>版本 <small id="appVer" style="color:var(--muted)"></small></span>
@@ -738,6 +739,34 @@
       <span id="dProd">测试答对 0 / 3</span>
       <span id="dNext">尚未安排复习</span>
       <button class="link" id="dStar">☆ 加入生词本</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="exportModal">
+  <div class="modal-card">
+    <button class="modal-close" id="exportClose" aria-label="关闭">✕</button>
+    <p class="eyebrow">备份</p>
+    <h2 style="font-size:21px;margin:2px 0 8px">导出学习数据</h2>
+    <p class="muted small" style="margin:0 0 10px">手机 / 微信里找不到下载文件时：点「分享 / 保存」选择保存位置；或点「复制备份」后粘贴到微信文件传输助手、备忘录。桌面端可直接「下载 JSON」。</p>
+    <textarea class="note" id="exportText" readonly style="min-height:170px;font-size:11.5px"></textarea>
+    <div class="cta" style="justify-content:flex-start;margin-top:12px;flex-wrap:wrap">
+      <button class="btn primary" id="exportShare">分享 / 保存</button>
+      <button class="btn outline" id="exportCopy">复制备份</button>
+      <button class="btn outline" id="exportDownload">下载 JSON</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="pasteModal">
+  <div class="modal-card">
+    <button class="modal-close" id="pasteClose" aria-label="关闭">✕</button>
+    <p class="eyebrow">导入</p>
+    <h2 style="font-size:21px;margin:2px 0 8px">粘贴备份内容</h2>
+    <p class="muted small" style="margin:0 0 10px">把之前复制的备份 JSON 粘贴到下面，点击「导入」即可恢复。</p>
+    <textarea class="note" id="pasteText" style="min-height:170px;font-size:11.5px" placeholder="在此粘贴备份 JSON…"></textarea>
+    <div class="cta" style="justify-content:flex-start;margin-top:12px">
+      <button class="btn primary" id="pasteImport">导入</button>
     </div>
   </div>
 </div>
@@ -2667,15 +2696,69 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
     $("autoSpeak").classList.toggle("on", S.settings.autoSpeak);
     save();
   };
-  $("exportBtn").onclick = () => {
-    const data = { app: "vocab", version: 2, exportedAt: new Date().toISOString(), vocab: S, grammar: G };
-    const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  function backupJson() {
+    return JSON.stringify({ app: "vocab", version: 2, exportedAt: new Date().toISOString(), vocab: S, grammar: G });
+  }
+  function downloadBackup(text) {
+    const blob = new Blob([text], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "词库备份-" + todayKey(new Date()) + ".json";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
-    toast("已导出备份文件");
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  function applyImportText(text) {
+    try {
+      const d = JSON.parse(text);
+      if (!d.vocab && !d.grammar) throw new Error("bad");
+      if (!confirm("导入会覆盖当前学习记录，确定继续吗？")) return;
+      if (d.vocab) localStorage.setItem(KEY, JSON.stringify(d.vocab));
+      if (d.grammar) localStorage.setItem(GKEY, JSON.stringify(d.grammar));
+      toast("导入成功，正在刷新…");
+      setTimeout(() => location.reload(), 700);
+    } catch (err) {
+      toast("内容不是有效的备份 JSON");
+    }
+  }
+  $("exportBtn").onclick = () => {
+    $("exportText").value = backupJson();
+    $("exportModal").classList.remove("hidden");
+  };
+  $("exportClose").onclick = () => $("exportModal").classList.add("hidden");
+  $("exportCopy").onclick = async () => {
+    const text = $("exportText").value;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("已复制备份内容，可粘贴到文件传输助手");
+    } catch (e) {
+      $("exportText").focus();
+      $("exportText").setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); toast("已复制备份内容"); }
+      catch (err) { toast("请长按文本框手动全选复制"); }
+    }
+  };
+  $("exportDownload").onclick = () => {
+    downloadBackup($("exportText").value);
+    toast("已触发下载，文件在浏览器下载目录");
+  };
+  $("exportShare").onclick = async () => {
+    const text = $("exportText").value;
+    const file = new File([text], "词库备份-" + todayKey(new Date()) + ".json", { type: "application/json" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "学习数据备份", text: "词库与语法学习记录" });
+        toast("已调起系统分享");
+      } else if (navigator.share) {
+        await navigator.share({ title: "学习数据备份", text: text });
+        toast("已调起系统分享");
+      } else {
+        toast("当前浏览器不支持分享，请用「复制备份」");
+      }
+    } catch (e) {
+      if (!e || e.name !== "AbortError") toast("分享失败，请改用「复制备份」");
+    }
   };
   $("importBtn").onclick = () => $("importFile").click();
   $("importFile").onchange = (e) => {
@@ -2683,18 +2766,20 @@ function bind() {  $$("#tabs button").forEach(b => b.onclick = () => go(b.datase
     if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
-      try {
-        const d = JSON.parse(rd.result);
-        if (!d.vocab && !d.grammar) throw new Error("bad");
-        if (!confirm("导入会覆盖当前学习记录，确定继续吗？")) { e.target.value = ""; return; }
-        if (d.vocab) localStorage.setItem(KEY, JSON.stringify(d.vocab));
-        if (d.grammar) localStorage.setItem(GKEY, JSON.stringify(d.grammar));
-        toast("导入成功，正在刷新…");
-        setTimeout(() => location.reload(), 700);
-      } catch (err) { toast("文件格式不正确"); }
+      applyImportText(rd.result);
       e.target.value = "";
     };
     rd.readAsText(f);
+  };
+  $("importTextBtn").onclick = () => {
+    $("pasteText").value = "";
+    $("pasteModal").classList.remove("hidden");
+  };
+  $("pasteClose").onclick = () => $("pasteModal").classList.add("hidden");
+  $("pasteImport").onclick = () => {
+    const t = $("pasteText").value.trim();
+    if (!t) { toast("请先粘贴备份内容"); return; }
+    applyImportText(t);
   };
 
   $("resetBtn").onclick = () => {
